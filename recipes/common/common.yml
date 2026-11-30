@@ -30,8 +30,11 @@ modules:
         - adobe-source-sans-pro-fonts
         - adobe-source-serif-pro-fonts
         - atkinson-hyperlegible-next-fonts
-        - bazaar
         - brew-proxy
+        # Only Recommended by brew-proxy, so skipped with install-weak-deps off.
+        # Without it dbus-broker can't receive the daemon's stdout/stderr pipe
+        # fds and drops the connection ("Remote peer disconnected").
+        - brew-proxy-selinux
         - distrobox
         - fontawesome-fonts-all
         - google-chrome-stable
@@ -76,6 +79,7 @@ modules:
     user:
       enabled:
         - tetrataenite-flatpak-setup.timer
+        - tetrataenite-bazaar-setup.timer
         - tetrataenite-update-verification.timer
 
   - type: script

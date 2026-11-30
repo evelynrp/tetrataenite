@@ -21,7 +21,7 @@ Chrome blocks all extensions except uBlock Origin Lite, Bitwarden, and KeePassXC
 
 ## App store
 
-GNOME Software and KDE Discover are removed and replaced with secureblue's Bazaar package. Bazaar blocklists all web browsers because of sandboxing problems with Flatpak browsers. Fedora's default Flatpak remotes are removed and replaced with a verified-only Flathub remote.
+GNOME Software and KDE Discover are removed and replaced with Bazaar, installed as a Flatpak, which also keeps your Flatpak apps updated. Bazaar blocklists all web browsers because of sandboxing problems with Flatpak browsers. Fedora's default Flatpak remotes are removed and replaced with a verified-only Flathub remote.
 
 ## NVIDIA
 

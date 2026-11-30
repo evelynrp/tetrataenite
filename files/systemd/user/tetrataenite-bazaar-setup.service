@@ -1,0 +1,15 @@
+[Unit]
+Description=tetrataenite bazaar setup
+Wants=network-online.target tetrataenite-flatpak-setup.service
+After=network-online.target tetrataenite-flatpak-setup.service
+ConditionUser=!@system
+ConditionPathIsDirectory=/var/home/%u
+ConditionPathExists=!%E/tetrataenite/tetrataenite-bazaar-setup.stamp
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/tetrataenitebazaarsetup
+Restart=on-failure
+RestartSec=30s
+RestartMaxDelaySec=1800s
+RestartSteps=10

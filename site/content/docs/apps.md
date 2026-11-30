@@ -7,7 +7,7 @@ weight: 3
 
 **Bazaar** is tetrataenite's app store. Open it from your app menu, search for what you need, and click install. Apps from Bazaar update automatically.
 
-Bazaar installs apps as Flatpaks, which run in a sandbox with limited access to the rest of your system. On first login, tetrataenite sets up Flathub and installs **Flatseal**, which lets you review and change each app's permissions.
+Bazaar installs apps as Flatpaks, which run in a sandbox with limited access to the rest of your system. On first login, tetrataenite sets up Flathub and installs Bazaar and **Flatseal**, which lets you review and change each app's permissions.
 
 ### Verified apps only
 

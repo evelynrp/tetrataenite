@@ -5,17 +5,41 @@ ublue-brew-tap:
     brew trust ublue-os/tap
     echo "ublue's brew tap is now enabled"
 
-# Add the flathub-unverified remote if missing, or remove it if present
+# Switch the Flathub remote between the verified subset and all of Flathub
 toggle-unverified-flathub:
     #!/usr/bin/bash
     set -euo pipefail
-    if flatpak remotes --user --columns=name | grep -qx 'flathub-unverified'; then
-        flatpak remote-delete --user flathub-unverified
-        echo "flathub-unverified is now disabled"
-    else
-        flatpak remote-add --user --title='Flathub (Unverified)' flathub-unverified https://dl.flathub.org/repo/flathub.flatpakrepo
-        echo "flathub-unverified is now enabled"
+    bazaar=io.github.kolunmi.Bazaar
+    set_bazaar_filter() {
+        flatpak run --command=gsettings "${bazaar}" set "${bazaar}" show-only-verified "$1" || true
+    }
+    if flatpak remotes --user --columns=name,subset | grep -Eqx 'flathub[[:blank:]]+verified'; then
+        flatpak remote-modify --user --subset= flathub
+        set_bazaar_filter false
+        echo "Unverified Flathub apps are now enabled"
+        exit 0
     fi
+    # Going back to verified-only: installed unverified apps would stop
+    # getting updates, so they have to be removed.
+    unverified=()
+    while IFS=$'\t' read -r app origin; do
+        [[ "${origin}" == flathub ]] || continue
+        if ! status="$(curl -fsSL "https://flathub.org/api/v2/verification/${app}/status")"; then
+            echo "Couldn't check whether ${app} is verified; nothing was changed." >&2
+            exit 1
+        fi
+        grep -Eq '"verified": *true' <<<"${status}" || unverified+=("${app}")
+    done < <(flatpak list --app --user --columns=application,origin)
+    if (( ${#unverified[@]} > 0 )); then
+        echo "The following Flathub apps are unverified and will be removed:"
+        printf '  - %s\n' "${unverified[@]}"
+        read -rp "Proceed? [y/N] " answer
+        [[ "${answer}" == [yY]* ]] || exit 0
+        flatpak uninstall --user -y "${unverified[@]}"
+    fi
+    flatpak remote-modify --user --subset=verified flathub
+    set_bazaar_filter true
+    echo "Unverified Flathub apps are now disabled"
 
 # Install MS Core fonts
 install-ms-core-fonts:

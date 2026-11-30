@@ -15,3 +15,8 @@ modules:
         - plasma-discover
         - plasma-discover-libs
         - plasma-welcome-fedora
+
+  - type: files
+    files:
+      - source: kde
+        destination: /
