@@ -1,0 +1,57 @@
+#!/usr/bin/bash
+
+# SPDX-FileCopyrightText: Copyright 2025-2026 The Secureblue Authors
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Modified by Evelyn Park from the original secureblue file.
+
+# Installs Bazaar as a user flatpak (replacing the old RPM) and lets it handle
+# automatic flatpak updates.
+
+set -euo pipefail
+
+cfg_dir="${XDG_CONFIG_HOME:-"$HOME/.config"}/tetrataenite"
+stamp="${cfg_dir}/tetrataenite-bazaar-setup.stamp"
+bazaar=io.github.kolunmi.Bazaar
+
+notify() {
+    notify-send -a 'tetrataenite' -i 'dialog-information' -u normal "$@" || true
+}
+
+in_progress_indicator=~/.cache/tetrataenite-bazaar-setup-in-progress
+if [[ ! -f "${in_progress_indicator}" ]]; then
+    notify 'Provisioning Bazaar flatpak, please wait...'
+fi
+touch "${in_progress_indicator}"
+
+flatpak remote-add --if-not-exists --user --subset=verified flathub /usr/share/tetrataenite/flathub.flatpakrepo
+
+# Unverified apps used to come from a separate "flathub-unverified" remote.
+# They're now enabled by clearing the subset on "flathub" instead, so fold
+# that remote into it.
+if flatpak remotes --user --columns=name | grep -Fqx 'flathub-unverified'; then
+    flatpak remote-modify --user --subset= flathub
+    readarray -t unverified_refs < <(flatpak list --user --all --columns=ref,origin | awk '$2 == "flathub-unverified" { print $1 }')
+    for ref in "${unverified_refs[@]}"; do
+        flatpak install --user --reinstall --no-auto-pin -y --noninteractive flathub "${ref}"
+    done
+    flatpak remote-delete --user flathub-unverified || true
+fi
+
+flatpak override --user --filesystem=host-etc:ro --share=network --talk-name=org.freedesktop.Flatpak "${bazaar}"
+flatpak install --user --noninteractive -y flathub "${bazaar}"
+flatpak run --command=gsettings "${bazaar}" set "${bazaar}" auto-update true
+if flatpak remotes --user --columns=name,subset | grep -Eqx 'flathub[[:blank:]]+verified'; then
+    show_only_verified=true
+else
+    show_only_verified=false
+fi
+flatpak run --command=gsettings "${bazaar}" set "${bazaar}" show-only-verified "${show_only_verified}"
+systemctl --user start --no-block "app-${bazaar}@autostart.service" || true
+
+mkdir -p "${cfg_dir}"
+touch "${stamp}"
+
+notify 'Bazaar provisioning completed.'
+rm -f "${in_progress_indicator}"

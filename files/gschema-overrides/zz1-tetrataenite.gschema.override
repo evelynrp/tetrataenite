@@ -10,3 +10,6 @@ enabled-extensions = ['dash-to-dock@micxgx.gmail.com', 'appindicatorsupport@rgcj
 color-scheme='prefer-dark'
 enable-hot-corners=false
 font-antialiasing="rgba"
+
+[org.gnome.desktop.search-providers]
+enabled=['io.github.kolunmi.Bazaar.desktop']

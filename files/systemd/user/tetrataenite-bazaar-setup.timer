@@ -1,0 +1,11 @@
+[Unit]
+Description=tetrataenite bazaar setup
+ConditionUser=!@system
+
+[Timer]
+OnStartupSec=5s
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target

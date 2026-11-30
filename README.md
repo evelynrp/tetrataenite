@@ -39,11 +39,11 @@ Replace `tetrataenite-gnome` with your chosen image from this list:
 
 ## Design philosophy and decisions
 
-System services handle automatic bootc and flatpak updates. BlueBuild's brew module handles automatic updates of brew and brew-installed applications. brew-proxy lets brew play nice with multi-user systems.
+A system service handles automatic bootc updates, and Bazaar handles automatic flatpak updates. BlueBuild's brew module handles automatic updates of brew and brew-installed applications. brew-proxy lets brew play nice with multi-user systems.
 
 Firefox was removed completely and replaced with Google Chrome with policies from [RKNF404's Chromium Hardening Guide](https://github.com/RKNF404/chromium-hardening-guide). While I support Mozilla ideologically, there are some concerns about Firefox's security, especially process isolation. Chrome blocks all extensions EXCEPT uBlock Origin Lite, Bitwarden, and KeePassXC-Browser.
 
-Default app stores such as Gnome Software were removed and replaced with secureblue's Bazaar rpm, which blocklists all web browsers due to internal sandboxing issues in flatpak web browsers. Default fedora and flathub remotes are removed and replaced with flathub-verified.
+Default app stores such as Gnome Software were removed and replaced with the Bazaar flatpak, configured with secureblue's blocklist, which blocks all web browsers due to internal sandboxing issues in flatpak web browsers. Default fedora and flathub remotes are removed and replaced with a per-user flathub remote limited to the verified subset.
 
 Nvidia images use the nvidia-open kernel modules and are intended for use only on Turing cards and later. Nvidia images are based on BlueBuild base images rather than upstream Fedora Atomic images; enroll BlueBuild's MOK for secure boot compatibility.
 

@@ -4,7 +4,3 @@ modules:
     system:
       enabled:
         - bootc-fetch-apply-updates.timer
-        - flatpak-system-update.timer
-    user:
-      enabled:
-        - flatpak-user-update.timer

@@ -30,7 +30,6 @@ modules:
         - adobe-source-sans-pro-fonts
         - adobe-source-serif-pro-fonts
         - atkinson-hyperlegible-next-fonts
-        - bazaar
         - brew-proxy
         - distrobox
         - fontawesome-fonts-all
@@ -76,6 +75,7 @@ modules:
     user:
       enabled:
         - tetrataenite-flatpak-setup.timer
+        - tetrataenite-bazaar-setup.timer
         - tetrataenite-update-verification.timer
 
   - type: script

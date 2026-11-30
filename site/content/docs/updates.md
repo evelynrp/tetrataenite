@@ -10,7 +10,7 @@ tetrataenite keeps itself up to date. You don't need to do anything, but it help
 | What | How often |
 |---|---|
 | The operating system | Checked about every 8 hours |
-| Apps from Bazaar (Flatpaks) | Daily |
+| Apps from Bazaar (Flatpaks) | Automatically, by Bazaar in the background |
 | Homebrew and command-line tools | Automatically, in the background |
 
 ## System updates are atomic

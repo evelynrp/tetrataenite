@@ -17,8 +17,10 @@ skipped_list="${state_dir}/flatpak-migration-skipped.list"
 system_refs_list=/var/lib/tetrataenite/flatpak-system-app-refs.list
 
 flathub_url=https://dl.flathub.org/repo/
-# Remotes allowed to remain in the user installation. flathub-unverified is
-# only ever added by the user via `ujust toggle-unverified-flathub`.
+flathub_repo_file=/usr/share/tetrataenite/flathub.flatpakrepo
+# Remotes allowed to remain in the user installation. flathub-unverified was
+# added by older versions of `ujust toggle-unverified-flathub`; it's kept here
+# so its apps survive, and tetrataenitebazaarsetup folds it into flathub.
 kept_remotes=(flathub flathub-unverified)
 
 notify() {
@@ -53,8 +55,7 @@ ensure_flathub_remote() {
         return 0
     done < <(flatpak remotes --user --columns=name,url,subset,options)
 
-    flatpak remote-add --if-not-exists --user --subset=verified --title='Flathub Verified' \
-        flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    flatpak remote-add --if-not-exists --user --subset=verified flathub "${flathub_repo_file}"
 }
 
 # Move everything that isn't from a kept remote onto Flathub Verified, drop
