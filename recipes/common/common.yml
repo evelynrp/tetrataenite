@@ -31,9 +31,6 @@ modules:
         - adobe-source-serif-pro-fonts
         - atkinson-hyperlegible-next-fonts
         - brew-proxy
-        # Only Recommended by brew-proxy, so skipped with install-weak-deps off.
-        # Without it dbus-broker can't receive the daemon's stdout/stderr pipe
-        # fds and drops the connection ("Remote peer disconnected").
         - brew-proxy-selinux
         - distrobox
         - fontawesome-fonts-all

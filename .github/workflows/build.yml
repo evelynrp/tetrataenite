@@ -30,6 +30,7 @@ jobs:
           # !! Add your recipes here
           - recipe-gnome.yml
           - recipe-gnome-nvidia-open.yml
+          - recipe-htpc.yml
           - recipe-plasma.yml
           - recipe-plasma-nvidia-open.yml
     steps:
